@@ -17,3 +17,17 @@ jobs:
         run: pip install jsonschema
       - name: Validate JSON manifests
         run: python scripts/build_index.py --check
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Conventional PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! echo "$PR_TITLE" | grep -Eq '^(feat|fix|chore|docs|ci|refactor|perf|test|build|style|revert)(\([a-z0-9._-]+\))?!?: .+'; then
+            echo "Invalid PR title: '$PR_TITLE'"
+            echo "Expected Conventional Commit format, e.g. 'feat(models): add moss-image'"
+            exit 1
+          fi

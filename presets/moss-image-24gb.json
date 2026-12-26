@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "moss-image-24gb",
+  "name": "MOSS-Image Base (24 GB VRAM)",
+  "description": "Balanced quantized MOSS-Image Base preset for style and character LoRAs on 24 GB GPUs.",
+  "modality": "image",
+  "target_models": ["moss-image"],
+  "target_groups": ["moss"],
+  "recommended_vram_gb": 24,
+  "tags": ["moss", "dit", "24gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 32,
+    "lora_alpha": 32,
+    "steps": 1500,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 2,
+    "resolution": [512, 768, 1024],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "during"
+  }
+}

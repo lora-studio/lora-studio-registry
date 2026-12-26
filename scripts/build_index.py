@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -20,19 +21,55 @@ SCHEMAS_DIR = ROOT / "schemas"
 DIST_DIR = ROOT / "dist"
 SCHEMA_VERSION = 1
 
+_HF_REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
+_RESERVED_MODEL_IDS = frozenset({"custom"})
 
-def _load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+
+def _load_json(path: Path) -> tuple[Any, str]:
+    raw_text = path.read_text(encoding="utf-8")
+    return json.loads(raw_text), raw_text
 
 
 def _load_validator(schema_name: str) -> Draft202012Validator:
     schema_path = SCHEMAS_DIR / schema_name
-    schema = _load_json(schema_path)
+    schema, _ = _load_json(schema_path)
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
 
 
-def _validate_collection(folder_name: str, schema_name: str) -> tuple[list[dict[str, Any]], list[str]]:
+def _is_valid_hf_repo(value: str) -> bool:
+    if not value:
+        return True
+    if ".." in value or ":" in value or "\\" in value:
+        return False
+    return bool(_HF_REPO_RE.match(value))
+
+
+def _check_model_security(rel: Path, data: dict[str, Any]) -> list[str]:
+    errs: list[str] = []
+    model_id = data.get("id")
+    if isinstance(model_id, str) and model_id.lower() in _RESERVED_MODEL_IDS:
+        errs.append(f"{rel}: reserved model id '{model_id}' is not allowed in models/")
+
+    hf_repo = data.get("hf_repo", "")
+    if isinstance(hf_repo, str) and not _is_valid_hf_repo(hf_repo):
+        errs.append(f"{rel}: invalid hf_repo '{hf_repo}' (expected org/repo)")
+
+    toolkit = data.get("toolkit")
+    if isinstance(toolkit, dict):
+        model_kwargs = toolkit.get("model_kwargs")
+        if isinstance(model_kwargs, dict) and "name_or_path" in model_kwargs:
+            errs.append(f"{rel}: 'name_or_path' is forbidden inside toolkit.model_kwargs")
+        dataset_kwargs = toolkit.get("dataset_kwargs")
+        if isinstance(dataset_kwargs, dict) and "folder_path" in dataset_kwargs:
+            errs.append(f"{rel}: 'folder_path' is forbidden inside toolkit.dataset_kwargs")
+    return errs
+
+
+def _validate_collection(
+    folder_name: str,
+    schema_name: str,
+) -> tuple[list[dict[str, Any]], list[str]]:
     folder = ROOT / folder_name
     validator = _load_validator(schema_name)
     entries: list[dict[str, Any]] = []
@@ -45,10 +82,16 @@ def _validate_collection(folder_name: str, schema_name: str) -> tuple[list[dict[
     for path in sorted(folder.glob("*.json")):
         rel = path.relative_to(ROOT)
         try:
-            data = _load_json(path)
+            data, raw_text = _load_json(path)
+        except UnicodeDecodeError as exc:
+            errors.append(f"{rel}: invalid UTF-8 encoding ({exc})")
+            continue
         except json.JSONDecodeError as exc:
             errors.append(f"{rel}: invalid JSON ({exc})")
             continue
+
+        if raw_text and not raw_text.endswith("\n"):
+            errors.append(f"{rel}: file must end with a trailing newline")
 
         if not isinstance(data, dict):
             errors.append(f"{rel}: expected a JSON object")
@@ -65,6 +108,9 @@ def _validate_collection(folder_name: str, schema_name: str) -> tuple[list[dict[
             if entry_id in seen_ids:
                 errors.append(f"{rel}: duplicate id '{entry_id}' in {folder_name}/")
             seen_ids.add(entry_id)
+
+        if folder_name == "models":
+            errors.extend(_check_model_security(rel, data))
 
         entries.append(data)
 

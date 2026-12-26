@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "hidream-i1-full",
+  "name": "HiDream-I1 Full",
+  "hf_repo": "HiDream-ai/HiDream-I1-Full",
+  "arch": "hidream",
+  "modality": "image",
+  "group": "hidream",
+  "domain": "general",
+  "memory_class": "heavy",
+  "supports_in_training_sampling": true,
+  "default_quantize": true,
+  "recommended_captioner": "vlm",
+  "captioner_hint": "Best with detailed natural language captions.",
+  "min_vram_gb": 24,
+  "min_ram_gb": 32,
+  "approx_size_gb": 32.0,
+  "gated": false,
+  "default_steps": 1500,
+  "default_lr": 0.0001,
+  "default_resolution": [512, 768, 1024],
+  "description": "HiDream-I1 Full (non-distilled) foundation model using Llama 3.1 8B text encoder.",
+  "toolkit": {
+    "model_kwargs": {
+      "arch": "hidream",
+      "extras_name_or_path": "HiDream-ai/HiDream-I1-Full",
+      "model_kwargs": {
+        "llama_model_path": "unsloth/Meta-Llama-3.1-8B-Instruct"
+      }
+    },
+    "qtype": "qfloat8",
+    "quantize_te": true,
+    "qtype_te": "qfloat8",
+    "noise_scheduler": "flowmatch",
+    "sampler": "flowmatch",
+    "guidance_scale": 5.0,
+    "sample_steps": 28,
+    "supports_layer_offloading": true,
+    "supports_text_embedding_cache": true
+  }
+}
