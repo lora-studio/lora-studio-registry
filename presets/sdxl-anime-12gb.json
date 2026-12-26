@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "sdxl-anime-12gb",
+  "name": "SDXL / Pony Anime (12 GB VRAM)",
+  "description": "Danbooru tag-friendly preset tuned for Pony V6 XL and Illustrious XL anime LoRAs.",
+  "modality": "image",
+  "target_models": ["pony-v6-xl", "illustrious-xl", "sdxl"],
+  "target_groups": ["sdxl"],
+  "recommended_vram_gb": 12,
+  "tags": ["anime", "sdxl", "12gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "steps": 1200,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [768, 1024],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": false,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "post_training"
+  }
+}

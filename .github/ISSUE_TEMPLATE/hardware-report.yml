@@ -1,0 +1,73 @@
+name: Hardware Compatibility Report
+description: Submit a verified hardware compatibility result for a base model.
+title: "[HW] "
+labels: ["compatibility"]
+body:
+  - type: input
+    id: gpu_name
+    attributes:
+      label: GPU Name
+      placeholder: NVIDIA GeForce RTX 4070
+    validations:
+      required: true
+  - type: dropdown
+    id: gpu_vendor
+    attributes:
+      label: GPU Vendor
+      options:
+        - nvidia
+        - amd
+        - apple
+        - cpu
+    validations:
+      required: true
+  - type: input
+    id: vram_gb
+    attributes:
+      label: VRAM / Unified Memory (GB)
+      placeholder: "12"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - windows
+        - linux
+        - macos
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Training Backend
+      options:
+        - ai-toolkit
+        - mflux
+        - remote
+    validations:
+      required: true
+  - type: input
+    id: model_id
+    attributes:
+      label: Model ID
+      placeholder: flux-dev-fp8
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Result Status
+      options:
+        - verified
+        - partial
+        - oom
+        - unsupported
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Settings & Notes
+      placeholder: quantize=true, low_vram=true, resolution=[512, 768], steps/s=0.42

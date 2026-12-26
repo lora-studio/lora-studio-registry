@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "sdxl",
+  "name": "SDXL 1.0 Base",
+  "hf_repo": "stabilityai/stable-diffusion-xl-base-1.0",
+  "arch": "sdxl",
+  "modality": "image",
+  "group": "sdxl",
+  "domain": "general",
+  "memory_class": "medium",
+  "supports_in_training_sampling": true,
+  "default_quantize": false,
+  "recommended_captioner": "vlm",
+  "captioner_hint": "Works well with concise VLM captions or WD14 Danbooru tags.",
+  "min_vram_gb": 8,
+  "min_ram_gb": 12,
+  "approx_size_gb": 6.9,
+  "gated": false,
+  "default_steps": 1200,
+  "default_lr": 0.0001,
+  "default_resolution": [
+    768,
+    1024
+  ],
+  "description": "Battle-tested photo LoRA base that runs comfortably on 8–12 GB consumer GPUs.",
+  "toolkit": {
+    "model_kwargs": {
+      "is_xl": true
+    },
+    "noise_scheduler": "ddpm",
+    "sampler": "euler_a",
+    "guidance_scale": 7.0,
+    "sample_steps": 20,
+    "supports_layer_offloading": false,
+    "supports_text_embedding_cache": false,
+    "supports_text_embedding_cache_when_sampling_disabled": true
+  }
+}

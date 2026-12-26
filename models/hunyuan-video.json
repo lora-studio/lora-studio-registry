@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "hunyuan-video",
+  "name": "HunyuanVideo 13B",
+  "hf_repo": "hunyuanvideo-community/HunyuanVideo",
+  "arch": "hunyuan_video",
+  "modality": "video",
+  "group": "hunyuan",
+  "domain": "video",
+  "memory_class": "video",
+  "supports_in_training_sampling": true,
+  "default_quantize": true,
+  "recommended_captioner": "vlm",
+  "captioner_hint": "Best with detailed multi-frame motion and lighting captions (Qwen2.5-VL).",
+  "min_vram_gb": 24,
+  "min_ram_gb": 32,
+  "approx_size_gb": 26.0,
+  "gated": false,
+  "default_steps": 1500,
+  "default_lr": 0.0001,
+  "default_resolution": [
+    480,
+    720
+  ],
+  "description": "High-fidelity 13B video model with strong motion quality and cinematic look (24 fps).",
+  "toolkit": {
+    "model_kwargs": {
+      "arch": "hunyuan_video"
+    },
+    "qtype": "qfloat8",
+    "quantize_te": true,
+    "qtype_te": "qfloat8",
+    "noise_scheduler": "flowmatch",
+    "sampler": "flowmatch",
+    "guidance_scale": 6.0,
+    "sample_steps": 25,
+    "supports_layer_offloading": true,
+    "supports_text_embedding_cache": true,
+    "default_num_frames": 49,
+    "default_fps": 24,
+    "default_sample_num_frames": 41,
+    "default_sample_fps": 24,
+    "default_sample_width": 848,
+    "default_sample_height": 480,
+    "default_sample_prompts": [
+      "smooth cinematic tracking shot, natural motion, soft film lighting",
+      "slow orbiting shot with rich lighting and consistent motion"
+    ]
+  }
+}

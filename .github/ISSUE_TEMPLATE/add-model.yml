@@ -1,0 +1,42 @@
+name: Add Base Model
+description: Propose a new declarative base model entry for LoRA Studio.
+title: "[Model] "
+labels: ["model"]
+body:
+  - type: input
+    id: model_id
+    attributes:
+      label: Model ID
+      description: Lowercase slug (e.g. `qwen-image`, `wan22-14b`).
+      placeholder: qwen-image
+    validations:
+      required: true
+  - type: input
+    id: hf_repo
+    attributes:
+      label: Hugging Face Repo
+      placeholder: org/model-name
+    validations:
+      required: true
+  - type: dropdown
+    id: modality
+    attributes:
+      label: Modality
+      options:
+        - image
+        - video
+    validations:
+      required: true
+  - type: textarea
+    id: toolkit_config
+    attributes:
+      label: Verified ai-toolkit YAML snippet
+      description: Paste a tested `model`, `train`, and `sample` snippet (plus min ai-toolkit commit if needed).
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes & VRAM/RAM tested
+      placeholder: Tested on RTX 4090 (24 GB VRAM / 64 GB RAM)...

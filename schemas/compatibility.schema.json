@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lora-studio.github.io/lora-studio-registry/schemas/compatibility.schema.json",
+  "title": "LoRA Studio Hardware Compatibility Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "gpu_name",
+    "gpu_vendor",
+    "vram_gb",
+    "os",
+    "backend",
+    "model_id",
+    "status"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$" },
+    "gpu_name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "gpu_vendor": { "type": "string", "enum": ["nvidia", "amd", "apple", "cpu"] },
+    "vram_gb": { "type": "number", "minimum": 0, "maximum": 512 },
+    "ram_gb": { "type": "number", "minimum": 0, "maximum": 2048 },
+    "os": { "type": "string", "enum": ["windows", "linux", "macos"] },
+    "backend": { "type": "string", "enum": ["ai-toolkit", "mflux", "remote"] },
+    "model_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$" },
+    "quantize": { "type": "boolean" },
+    "low_vram": { "type": "boolean" },
+    "resolution": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 64, "maximum": 4096 }
+    },
+    "batch_size": { "type": "integer", "minimum": 1, "maximum": 16 },
+    "status": { "type": "string", "enum": ["verified", "partial", "oom", "unsupported"] },
+    "steps_per_sec": { "type": ["number", "null"], "minimum": 0 },
+    "notes": { "type": "string", "maxLength": 600 },
+    "reported_at": { "type": "string", "maxLength": 64 },
+    "app_version": { "type": "string", "maxLength": 40 },
+    "ai_toolkit_commit": { "type": ["string", "null"], "maxLength": 64 }
+  }
+}

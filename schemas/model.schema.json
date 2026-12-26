@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lora-studio.github.io/lora-studio-registry/schemas/model.schema.json",
+  "title": "LoRA Studio Base Model Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "arch",
+    "modality",
+    "group",
+    "domain",
+    "memory_class",
+    "min_vram_gb",
+    "default_steps",
+    "default_lr",
+    "default_resolution",
+    "description",
+    "toolkit"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "hf_repo": { "type": "string", "maxLength": 200 },
+    "arch": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$" },
+    "modality": { "type": "string", "enum": ["image", "video", "both"] },
+    "group": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+    "domain": { "type": "string", "enum": ["general", "photorealism", "anime", "video", "custom"] },
+    "memory_class": { "type": "string", "enum": ["light", "medium", "heavy", "video"] },
+    "supports_in_training_sampling": { "type": "boolean" },
+    "default_quantize": { "type": "boolean" },
+    "min_ai_toolkit_commit": { "type": ["string", "null"], "maxLength": 64 },
+    "recommended_captioner": { "type": "string", "enum": ["vlm", "wd14"] },
+    "captioner_hint": { "type": "string", "maxLength": 400 },
+    "min_vram_gb": { "type": "integer", "minimum": 1, "maximum": 512 },
+    "min_ram_gb": { "type": "integer", "minimum": 1, "maximum": 2048 },
+    "approx_size_gb": { "type": "number", "minimum": 0 },
+    "gated": { "type": "boolean" },
+    "default_steps": { "type": "integer", "minimum": 10, "maximum": 50000 },
+    "default_lr": { "type": "number", "minimum": 0.00001, "maximum": 1.0 },
+    "default_resolution": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "integer", "minimum": 64, "maximum": 4096 }
+    },
+    "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "toolkit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["noise_scheduler", "sampler", "guidance_scale", "sample_steps"],
+      "properties": {
+        "model_kwargs": { "type": "object" },
+        "train_kwargs": { "type": "object" },
+        "network_kwargs": { "type": "object" },
+        "dataset_kwargs": { "type": "object" },
+        "sample_kwargs": { "type": "object" },
+        "qtype": { "type": ["string", "null"] },
+        "quantize_te": { "type": "boolean" },
+        "qtype_te": { "type": ["string", "null"] },
+        "noise_scheduler": { "type": "string", "pattern": "^[a-zA-Z0-9_.-]{1,64}$" },
+        "sampler": { "type": "string", "pattern": "^[a-zA-Z0-9_.-]{1,64}$" },
+        "guidance_scale": { "type": "number", "minimum": 0, "maximum": 50 },
+        "sample_steps": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "supports_layer_offloading": { "type": "boolean" },
+        "supports_text_embedding_cache": { "type": "boolean" },
+        "supports_text_embedding_cache_when_sampling_disabled": { "type": "boolean" },
+        "default_sample_prompts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "default_num_frames": { "type": ["integer", "null"], "minimum": 1, "maximum": 257 },
+        "default_fps": { "type": ["integer", "null"], "minimum": 1, "maximum": 60 },
+        "default_sample_num_frames": { "type": ["integer", "null"], "minimum": 1, "maximum": 257 },
+        "default_sample_fps": { "type": ["integer", "null"], "minimum": 1, "maximum": 60 },
+        "default_sample_width": { "type": ["integer", "null"], "minimum": 64, "maximum": 4096 },
+        "default_sample_height": { "type": ["integer", "null"], "minimum": 64, "maximum": 4096 }
+      }
+    }
+  }
+}

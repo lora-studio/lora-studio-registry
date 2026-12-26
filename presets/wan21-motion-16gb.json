@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "wan21-motion-16gb",
+  "name": "Wan 2.1 Motion (16 GB VRAM)",
+  "description": "Quantized Wan 2.1 1.3B video preset with 49-frame temporal window and cached latents.",
+  "modality": "video",
+  "target_models": ["wan21-1.3b"],
+  "target_groups": ["wan"],
+  "recommended_vram_gb": 16,
+  "tags": ["video", "motion", "16gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "steps": 1500,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [480],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": true,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "post_training",
+    "video_num_frames": 49,
+    "video_fps": 16
+  }
+}

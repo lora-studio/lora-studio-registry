@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "sd35-large",
+  "name": "Stable Diffusion 3.5 Large",
+  "hf_repo": "stabilityai/stable-diffusion-3.5-large",
+  "arch": "sd35",
+  "modality": "image",
+  "group": "sd35",
+  "domain": "general",
+  "memory_class": "heavy",
+  "supports_in_training_sampling": true,
+  "default_quantize": true,
+  "recommended_captioner": "vlm",
+  "captioner_hint": "Best trained with detailed natural language captions (Qwen2.5-VL / JoyCaption).",
+  "min_vram_gb": 12,
+  "min_ram_gb": 20,
+  "approx_size_gb": 16.5,
+  "gated": true,
+  "default_steps": 1000,
+  "default_lr": 0.0001,
+  "default_resolution": [
+    512,
+    768,
+    1024
+  ],
+  "description": "MMDiT architecture with strong typography and lighting fidelity.",
+  "toolkit": {
+    "model_kwargs": {
+      "is_v3": true
+    },
+    "noise_scheduler": "flowmatch",
+    "sampler": "flowmatch",
+    "guidance_scale": 7.0,
+    "sample_steps": 20,
+    "supports_layer_offloading": true,
+    "supports_text_embedding_cache": true
+  }
+}

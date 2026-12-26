@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "illustrious-xl",
+  "name": "Illustrious XL",
+  "hf_repo": "OnomaAIResearch/Illustrious-xl-early-release-v0",
+  "arch": "sdxl",
+  "modality": "image",
+  "group": "sdxl",
+  "domain": "anime",
+  "memory_class": "medium",
+  "supports_in_training_sampling": true,
+  "default_quantize": false,
+  "recommended_captioner": "wd14",
+  "captioner_hint": "Best trained with Danbooru comma tags (WD14 Tagger).",
+  "min_vram_gb": 8,
+  "min_ram_gb": 12,
+  "approx_size_gb": 6.9,
+  "gated": false,
+  "default_steps": 1200,
+  "default_lr": 0.0001,
+  "default_resolution": [
+    768,
+    1024
+  ],
+  "description": "Danbooru2023-trained SDXL base for clean anime line art and detailed illustration LoRAs.",
+  "toolkit": {
+    "model_kwargs": {
+      "is_xl": true
+    },
+    "noise_scheduler": "ddpm",
+    "sampler": "euler_a",
+    "guidance_scale": 7.0,
+    "sample_steps": 20,
+    "supports_layer_offloading": false,
+    "supports_text_embedding_cache": false,
+    "supports_text_embedding_cache_when_sampling_disabled": true
+  }
+}

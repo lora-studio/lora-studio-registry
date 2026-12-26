@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "sd15",
+  "name": "Stable Diffusion 1.5",
+  "hf_repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "arch": "sd15",
+  "modality": "image",
+  "group": "sd15",
+  "domain": "general",
+  "memory_class": "light",
+  "supports_in_training_sampling": true,
+  "default_quantize": false,
+  "recommended_captioner": "wd14",
+  "captioner_hint": "Works great with WD14 Danbooru tags or short comma phrases.",
+  "min_vram_gb": 6,
+  "min_ram_gb": 8,
+  "approx_size_gb": 4.3,
+  "gated": false,
+  "default_steps": 1500,
+  "default_lr": 0.0001,
+  "default_resolution": [
+    512
+  ],
+  "description": "Lightweight classic base for 6–8 GB GPUs and ultra-fast LoRA iteration.",
+  "toolkit": {
+    "model_kwargs": {
+      "is_xl": false,
+      "is_v2": false,
+      "is_v_pred": false
+    },
+    "noise_scheduler": "ddpm",
+    "sampler": "euler_a",
+    "guidance_scale": 7.0,
+    "sample_steps": 20,
+    "supports_layer_offloading": false,
+    "supports_text_embedding_cache": true
+  }
+}

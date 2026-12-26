@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "pony-v6-xl",
+  "name": "Pony Diffusion V6 XL",
+  "hf_repo": "Runware/Pony_Diffusion_V6_XL",
+  "arch": "sdxl",
+  "modality": "image",
+  "group": "sdxl",
+  "domain": "anime",
+  "memory_class": "medium",
+  "supports_in_training_sampling": true,
+  "default_quantize": false,
+  "recommended_captioner": "wd14",
+  "captioner_hint": "Best trained with Danbooru comma tags (WD14 Tagger).",
+  "min_vram_gb": 8,
+  "min_ram_gb": 12,
+  "approx_size_gb": 6.9,
+  "gated": false,
+  "default_steps": 1200,
+  "default_lr": 0.0001,
+  "default_resolution": [
+    768,
+    1024
+  ],
+  "description": "Community standard SDXL base for anime, 2.5D, stylization, and expressive poses.",
+  "toolkit": {
+    "model_kwargs": {
+      "is_xl": true
+    },
+    "noise_scheduler": "ddpm",
+    "sampler": "euler_a",
+    "guidance_scale": 7.0,
+    "sample_steps": 20,
+    "supports_layer_offloading": false,
+    "supports_text_embedding_cache": false,
+    "default_sample_prompts": [
+      "score_9, score_8_up, score_7_up, portrait, soft lighting, detailed",
+      "score_9, score_8_up, score_7_up, upper body, outdoors, sharp focus"
+    ],
+    "supports_text_embedding_cache_when_sampling_disabled": true
+  }
+}

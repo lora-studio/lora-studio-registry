@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "rtx-4090-flux-dev",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_vendor": "nvidia",
+  "vram_gb": 24,
+  "ram_gb": 64,
+  "os": "windows",
+  "backend": "ai-toolkit",
+  "model_id": "flux-dev",
+  "quantize": true,
+  "low_vram": false,
+  "resolution": [512, 768, 1024],
+  "batch_size": 2,
+  "status": "verified",
+  "steps_per_sec": 0.65,
+  "notes": "Baseline reference entry demonstrating compatibility report schema.",
+  "reported_at": "2026-12-26T00:00:00Z",
+  "app_version": "1.9.0",
+  "ai_toolkit_commit": null
+}
