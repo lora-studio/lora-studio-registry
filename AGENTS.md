@@ -10,9 +10,8 @@
 ## Git Workflow
 
 1. **Conventional Branches**: Use `<type>/<short-kebab-description>` (`feat`, `fix`, `chore`, `docs`, `ci`, `refactor`, `test`).
-2. **Conventional Commits**: Format `<type>(<scope>): <concise imperative summary>`.
-3. **Never bypass hooks** (`--no-verify`), never force-push (`git push --force`), and never merge PRs (`gh pr merge` is forbidden).
-4. Prefer feature branches and pull requests once the initial repository baseline is established.
+2. **Conventional Commits & PR Titles**: Format `<type>(<scope>): <concise imperative summary>`. This data-only repo intentionally has no `lefthook` or Node toolchain; PR titles are validated automatically by GitHub Actions (`.github/workflows/validate.yml`).
+3. **Safety**: Never force-push (`git push --force`) and never merge PRs (`gh pr merge` is forbidden). Prefer feature branches and pull requests once the initial repository baseline is established.
 
 ## Schema & Security Invariants
 

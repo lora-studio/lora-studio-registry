@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "moss-image-8gb",
+  "name": "MOSS-Image SFT (8 GB VRAM)",
+  "description": "Low-VRAM preset tuned for 8 GB GPUs (e.g. RTX 3070) with FP8 quantization, offloading, and post-training previews.",
+  "modality": "image",
+  "target_models": ["moss-image-sft-fp8", "moss-image-sft", "moss-image"],
+  "target_groups": ["moss"],
+  "recommended_vram_gb": 8,
+  "tags": ["moss", "dit", "8gb", "low-vram"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "steps": 1200,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [512, 768],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": true,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "post_training"
+  }
+}
