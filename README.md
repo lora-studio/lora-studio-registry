@@ -29,3 +29,15 @@ Declarative, data-only catalog of base models, community training presets, and h
    ```
 3. Open a pull request. CI automatically validates all entries against the JSON Schemas.
 4. Once merged to `main`, GitHub Actions rebuilds and publishes `index.json` to GitHub Pages.
+
+### Automated Hardware Report Import
+
+Maintainers can import a validated `compatibility` issue into a PR automatically:
+
+1. Apply the `approved` label to an issue labeled `compatibility` (or run **Actions → Import Hardware Report** manually with the issue number).
+2. The workflow parses the issue form into `compatibility/<id>.json`, runs `python scripts/build_index.py --check`, and opens a PR referencing `Closes #<N>` (or posts validation errors back to the issue).
+
+One-time repository setup:
+
+- Create the `approved` label in GitHub.
+- Enable **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**.
