@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "rtx-3070-sdxl",
+  "gpu_name": "NVIDIA GeForce RTX 3070",
+  "gpu_vendor": "nvidia",
+  "vram_gb": 8,
+  "os": "windows",
+  "backend": "ai-toolkit",
+  "model_id": "sdxl",
+  "status": "verified",
+  "reported_at": "2026-12-26T03:55:41Z",
+  "quantize": true,
+  "low_vram": true,
+  "resolution": [
+    512
+  ],
+  "batch_size": 1,
+  "steps_per_sec": 0.23,
+  "ram_gb": 15.8,
+  "app_version": "1.9.0",
+  "ai_toolkit_commit": "06b9f3fe",
+  "notes": "quantize=true, low_vram=true, grad_ckpt=true, cache_te=false, preview_mode=post_training, resolution=[512], batch_size=1, grad_accum=1, rank=8/8, lr=0.0001, dtype=bf16, optimizer=adamw8bit; steps=300/300, steps/s=0.23, duration=23m 09s, last_loss=0.0117, checkpoints=2, artifact=true; ram_gb=15.8, cpu=20C/28T, python=3.14.7, app_version=1.9.0, ai_toolkit_commit=06b9f3fe, torch=2.11.0+cu128; env=Windows 11, CUDA 13.5, Driver 621.47, CC 8.6, bf16=true, fp8=false"
+}
