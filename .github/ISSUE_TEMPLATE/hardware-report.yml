@@ -10,15 +10,12 @@ body:
       placeholder: NVIDIA GeForce RTX 4070
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: gpu_vendor
     attributes:
       label: GPU Vendor
-      options:
-        - nvidia
-        - amd
-        - apple
-        - cpu
+      description: "Allowed values: nvidia, amd, apple, cpu"
+      placeholder: nvidia
     validations:
       required: true
   - type: input
@@ -28,24 +25,20 @@ body:
       placeholder: "12"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: os
     attributes:
       label: OS
-      options:
-        - windows
-        - linux
-        - macos
+      description: "Allowed values: windows, linux, macos"
+      placeholder: windows
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: backend
     attributes:
       label: Training Backend
-      options:
-        - ai-toolkit
-        - mflux
-        - remote
+      description: "Allowed values: ai-toolkit, mflux, remote"
+      placeholder: ai-toolkit
     validations:
       required: true
   - type: input
@@ -55,15 +48,12 @@ body:
       placeholder: flux-dev-fp8
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: status
     attributes:
       label: Result Status
-      options:
-        - verified
-        - partial
-        - oom
-        - unsupported
+      description: "Allowed values: verified, partial, oom, unsupported"
+      placeholder: verified
     validations:
       required: true
   - type: textarea
