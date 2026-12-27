@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "chroma-16gb",
+  "name": "Chroma 1 Balanced (16 GB VRAM)",
+  "description": "Quantized Chroma 1 Base preset for 16 GB GPUs with multi-resolution buckets up to 1024px and live previews.",
+  "modality": "image",
+  "target_models": ["chroma-v1"],
+  "target_groups": ["chroma"],
+  "recommended_vram_gb": 16,
+  "tags": ["chroma", "dit", "16gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "steps": 1200,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [512, 768, 1024],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "during"
+  }
+}

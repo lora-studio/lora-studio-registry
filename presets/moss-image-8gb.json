@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "moss-image-8gb",
-  "name": "MOSS-Image SFT (8 GB VRAM)",
-  "description": "Low-VRAM preset tuned for 8 GB GPUs (e.g. RTX 3070) with FP8 quantization, offloading, and post-training previews.",
+  "name": "MOSS-Image (8 GB VRAM)",
+  "description": "Low-VRAM preset tuned for 8 GB GPUs (e.g. RTX 3070) with FP8 quantization, offloading, and post-training previews across MOSS-Image Base/SFT.",
   "modality": "image",
   "target_models": ["moss-image-sft-fp8", "moss-image-sft", "moss-image"],
   "target_groups": ["moss"],

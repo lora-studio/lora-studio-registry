@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "flux2-klein-12gb",
+  "name": "FLUX.2-klein (12 GB VRAM)",
+  "description": "Low-VRAM quantized preset for FLUX.2-klein Base 9B and 4B on 12 GB GPUs with buckets up to 1024px and offloading.",
+  "modality": "image",
+  "target_models": ["flux2-klein-9b", "flux2-klein-4b"],
+  "target_groups": [],
+  "recommended_vram_gb": 12,
+  "tags": ["flux2", "klein", "12gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "steps": 1200,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [512, 768, 1024],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": true,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "post_training"
+  }
+}

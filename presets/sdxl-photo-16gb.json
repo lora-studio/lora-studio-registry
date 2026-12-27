@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "sdxl-photo-16gb",
+  "name": "SDXL Photo & Style (16 GB VRAM)",
+  "description": "Unquantized SDXL preset for 16 GB GPUs with higher rank, batch size 2, 768/1024px buckets, and live previews.",
+  "modality": "image",
+  "target_models": ["sdxl", "juggernaut-xl", "realvis-xl", "pony-v6-xl", "illustrious-xl"],
+  "target_groups": ["sdxl"],
+  "recommended_vram_gb": 16,
+  "tags": ["sdxl", "photorealism", "16gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 32,
+    "lora_alpha": 16,
+    "steps": 1500,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "gradient_accumulation": 1,
+    "resolution": [768, 1024],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": false,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": false,
+    "preview_mode": "during"
+  }
+}

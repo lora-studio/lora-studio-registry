@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "anima",
+  "name": "Anima Base v1.0",
+  "hf_repo": "circlestone-labs/Anima-Base-v1.0-Diffusers",
+  "arch": "anima",
+  "modality": "image",
+  "group": "anima",
+  "domain": "anime",
+  "memory_class": "medium",
+  "supports_in_training_sampling": true,
+  "default_quantize": false,
+  "recommended_captioner": "wd14",
+  "captioner_hint": "Works best with Danbooru/e621 tags (WD14) or hybrid tag + natural captions.",
+  "min_vram_gb": 8,
+  "min_ram_gb": 12,
+  "approx_size_gb": 5.2,
+  "gated": false,
+  "default_steps": 1500,
+  "default_lr": 0.0001,
+  "default_resolution": [768, 1024],
+  "description": "Compact 2B anime-focused DiT model by CircleStone Labs with fast training and low download footprint (~5.2 GB).",
+  "toolkit": {
+    "model_kwargs": {
+      "arch": "anima"
+    },
+    "train_kwargs": {
+      "timestep_type": "weighted"
+    },
+    "sample_kwargs": {
+      "neg": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, signature, artist name"
+    },
+    "noise_scheduler": "flowmatch",
+    "sampler": "flowmatch",
+    "guidance_scale": 4.0,
+    "sample_steps": 28,
+    "supports_layer_offloading": true,
+    "supports_text_embedding_cache": true
+  }
+}

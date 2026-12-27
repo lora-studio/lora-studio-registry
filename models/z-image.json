@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "z-image",
+  "name": "Z-Image Base",
+  "hf_repo": "Tongyi-MAI/Z-Image",
+  "arch": "zimage",
+  "modality": "image",
+  "group": "zimage",
+  "domain": "general",
+  "memory_class": "medium",
+  "supports_in_training_sampling": true,
+  "default_quantize": true,
+  "recommended_captioner": "vlm",
+  "captioner_hint": "Best with concise natural language captions.",
+  "min_vram_gb": 8,
+  "min_ram_gb": 16,
+  "approx_size_gb": 19.1,
+  "gated": false,
+  "default_steps": 1200,
+  "default_lr": 0.0001,
+  "default_resolution": [512, 768, 1024],
+  "description": "Non-distilled Tongyi-MAI Z-Image foundation DiT for cleaner LoRA convergence without distillation adapters. Fits 8 GB+ VRAM with FP8 quantization.",
+  "toolkit": {
+    "model_kwargs": {
+      "arch": "zimage"
+    },
+    "train_kwargs": {
+      "timestep_type": "weighted"
+    },
+    "qtype": "qfloat8",
+    "quantize_te": true,
+    "qtype_te": "qfloat8",
+    "noise_scheduler": "flowmatch",
+    "sampler": "flowmatch",
+    "guidance_scale": 4.0,
+    "sample_steps": 30,
+    "supports_layer_offloading": true,
+    "supports_text_embedding_cache": true
+  }
+}

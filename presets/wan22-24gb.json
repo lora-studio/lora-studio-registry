@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "wan22-24gb",
+  "name": "Wan 2.1 / 2.2 14B Motion (24 GB VRAM)",
+  "description": "Quantized 14B Wan 2.1 and Wan 2.2 preset for 24 GB GPUs with rank 32, 49-frame 16 fps clips, and live previews.",
+  "modality": "video",
+  "target_models": ["wan22-14b", "wan21-14b"],
+  "target_groups": [],
+  "recommended_vram_gb": 24,
+  "tags": ["video", "wan", "24gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 32,
+    "lora_alpha": 16,
+    "steps": 1500,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [480],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "during",
+    "video_num_frames": 49,
+    "video_fps": 16
+  }
+}

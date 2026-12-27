@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "z-image-16gb",
+  "name": "Z-Image Balanced (16 GB VRAM)",
+  "description": "Quantized Z-Image preset for 16 GB GPUs with rank 32, multi-resolution buckets up to 1024px, and live previews.",
+  "modality": "image",
+  "target_models": ["z-image", "z-image-turbo"],
+  "target_groups": ["zimage"],
+  "recommended_vram_gb": 16,
+  "tags": ["zimage", "16gb"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 32,
+    "lora_alpha": 16,
+    "steps": 1200,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [512, 768, 1024],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "during"
+  }
+}

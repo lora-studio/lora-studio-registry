@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "flux2-klein-4b",
+  "name": "FLUX.2-klein Base 4B",
+  "hf_repo": "black-forest-labs/FLUX.2-klein-base-4B",
+  "arch": "flux2_klein_4b",
+  "modality": "image",
+  "group": "flux2",
+  "domain": "general",
+  "memory_class": "medium",
+  "supports_in_training_sampling": true,
+  "default_quantize": true,
+  "recommended_captioner": "vlm",
+  "captioner_hint": "Best with natural language captions (Qwen2.5-VL / JoyCaption).",
+  "min_vram_gb": 8,
+  "min_ram_gb": 16,
+  "approx_size_gb": 14.9,
+  "gated": false,
+  "default_steps": 1200,
+  "default_lr": 0.0001,
+  "default_resolution": [512, 768, 1024],
+  "description": "Apache-2.0 4B FLUX.2-klein base DiT with Qwen3-4B text encoder. Fits 8 GB+ VRAM with FP8 quantization and layer offloading.",
+  "toolkit": {
+    "model_kwargs": {
+      "arch": "flux2_klein_4b",
+      "model_kwargs": {
+        "match_target_res": false
+      }
+    },
+    "train_kwargs": {
+      "timestep_type": "weighted"
+    },
+    "qtype": "qfloat8",
+    "quantize_te": true,
+    "qtype_te": "qfloat8",
+    "noise_scheduler": "flowmatch",
+    "sampler": "flowmatch",
+    "guidance_scale": 4.0,
+    "sample_steps": 25,
+    "supports_layer_offloading": true,
+    "supports_text_embedding_cache": true
+  }
+}
