@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lora-studio.github.io/lora-studio-registry/schemas/model.schema.json",
+  "$id": "https://lora-studio.github.io/registry/schemas/model.schema.json",
   "title": "LoRA Studio Base Model Manifest",
   "type": "object",
   "additionalProperties": false,

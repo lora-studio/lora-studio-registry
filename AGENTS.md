@@ -20,8 +20,8 @@
 - **Reserved IDs**: Never add the `"custom"` placeholder model to `models/`.
 - **No path hijacking**: Never put `"name_or_path"` inside `toolkit.model_kwargs` or `"folder_path"` inside `toolkit.dataset_kwargs`.
 - **Safe Hugging Face repos**: Non-empty `hf_repo` values must match `org/repo` (no `..`, `:`, or `\`).
-- **Filename matches ID**: Every manifest in `models/`, `presets/`, and `compatibility/` must be named `<id>.json`, encoded in UTF-8, and end with a trailing newline.
-- **Cross-references**: `presets[].target_models` and `compatibility[].model_id` must reference an existing file in `models/`.
+- **Filename matches ID**: Every manifest in `models/` and `presets/` must be named `<id>.json`, encoded in UTF-8, and end with a trailing newline.
+- **Cross-references**: `presets[].target_models` must reference an existing file in `models/`.
 
 ## Verification
 

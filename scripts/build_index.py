@@ -145,9 +145,8 @@ def main() -> int:
 
     models, model_errors = _validate_collection("models", "model.schema.json")
     presets, preset_errors = _validate_collection("presets", "preset.schema.json")
-    compat, compat_errors = _validate_collection("compatibility", "compatibility.schema.json")
 
-    errors = [*model_errors, *preset_errors, *compat_errors]
+    errors = [*model_errors, *preset_errors]
     known_model_ids = {m["id"] for m in models if isinstance(m.get("id"), str)}
 
     for preset in presets:
@@ -157,23 +156,13 @@ def main() -> int:
                     f"presets/{preset.get('id')}.json: unknown target_model '{target_id}'"
                 )
 
-    for entry in compat:
-        model_id = entry.get("model_id")
-        if isinstance(model_id, str) and model_id not in known_model_ids:
-            errors.append(
-                f"compatibility/{entry.get('id')}.json: unknown model_id '{model_id}'"
-            )
-
     if errors:
         print("Validation failed:", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(
-        f"Validated {len(models)} models, {len(presets)} presets, "
-        f"and {len(compat)} compatibility entries."
-    )
+    print(f"Validated {len(models)} models and {len(presets)} presets.")
     if args.check:
         return 0
 
@@ -184,11 +173,10 @@ def main() -> int:
     index_payload = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(UTC).isoformat(),
-        "source_repo": "lora-studio/lora-studio-registry",
+        "source_repo": "lora-studio/registry",
         "source_commit": _git_commit(),
         "models": models,
         "presets": presets,
-        "compatibility": compat,
     }
     (DIST_DIR / "index.json").write_text(
         json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n",
@@ -213,7 +201,6 @@ def main() -> int:
       <li><a href="./index.json">index.json</a></li>
       <li><a href="./schemas/model.schema.json">schemas/model.schema.json</a></li>
       <li><a href="./schemas/preset.schema.json">schemas/preset.schema.json</a></li>
-      <li><a href="./schemas/compatibility.schema.json">schemas/compatibility.schema.json</a></li>
     </ul>
   </body>
 </html>
