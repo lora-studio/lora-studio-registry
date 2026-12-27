@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "flux2-24gb",
+  "name": "FLUX.2 Studio (24 GB VRAM)",
+  "description": "Studio preset for FLUX.2-dev and FLUX.2-klein on 24 GB GPUs with rank 32, FP8 quantization, and live previews.",
+  "modality": "image",
+  "target_models": ["flux2-dev", "flux2-klein-9b", "flux2-klein-4b"],
+  "target_groups": ["flux2"],
+  "recommended_vram_gb": 24,
+  "tags": ["flux2", "24gb", "studio"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 32,
+    "lora_alpha": 32,
+    "steps": 1200,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 2,
+    "resolution": [512, 768, 1024],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": true,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "during"
+  }
+}

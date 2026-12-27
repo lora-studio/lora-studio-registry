@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "sd15-8gb",
+  "name": "SD 1.5 Balanced (6–8 GB VRAM)",
+  "description": "Fast unquantized SD 1.5 LoRA preset for 6–8 GB GPUs with 512px training and cached text embeddings.",
+  "modality": "image",
+  "target_models": ["sd15"],
+  "target_groups": ["sd15"],
+  "recommended_vram_gb": 6,
+  "tags": ["sd15", "8gb", "fast"],
+  "author": "lora-studio",
+  "overrides": {
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "steps": 1200,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "resolution": [512],
+    "optimizer": "adamw8bit",
+    "dtype": "bf16",
+    "quantize": false,
+    "low_vram": false,
+    "gradient_checkpointing": true,
+    "cache_text_embeddings": true,
+    "preview_mode": "post_training"
+  }
+}

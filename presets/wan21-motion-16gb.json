@@ -5,7 +5,7 @@
   "description": "Quantized Wan 2.1 1.3B video preset with 49-frame temporal window and cached latents.",
   "modality": "video",
   "target_models": ["wan21-1.3b"],
-  "target_groups": ["wan"],
+  "target_groups": [],
   "recommended_vram_gb": 16,
   "tags": ["video", "motion", "16gb"],
   "author": "lora-studio",
