@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "realesrgan_anime_x4",
+  "name": "Real-ESRGAN Anime 6B",
+  "hf_repo": "ximso/RealESRGAN_x4plus_anime_6B",
+  "filename": "RealESRGAN_x4plus_anime_6B.pth",
+  "tasks": ["upscale"],
+  "engines": ["spandrel"],
+  "modality": "image",
+  "group": "anime",
+  "min_vram_gb": 4,
+  "description": "Fast 6-block Real-ESRGAN 4x model optimized for anime and illustration datasets."
+}

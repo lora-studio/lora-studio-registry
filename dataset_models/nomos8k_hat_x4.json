@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "nomos8k_hat_x4",
+  "name": "4xNomos8kHAT-L",
+  "hf_repo": "Phips/4xNomos8kHAT-L_otf",
+  "filename": "4xNomos8kHAT-L_otf.safetensors",
+  "tasks": ["upscale"],
+  "engines": ["spandrel"],
+  "modality": "image",
+  "group": "transformer",
+  "min_vram_gb": 8,
+  "description": "Hybrid Attention Transformer-L 4x upscaler for maximum restoration quality."
+}

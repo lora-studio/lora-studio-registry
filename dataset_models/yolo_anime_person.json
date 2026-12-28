@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "yolo_anime_person",
+  "name": "YOLO Anime Person Detector",
+  "hf_repo": "deepghs/anime_person_detection",
+  "filename": "person_detect_v1.3_s/model.onnx",
+  "tasks": ["autocrop"],
+  "engines": ["onnxruntime"],
+  "modality": "image",
+  "group": "yolo",
+  "min_vram_gb": 0,
+  "description": "Fast ONNX anime full-body character detector for auto-cropping."
+}

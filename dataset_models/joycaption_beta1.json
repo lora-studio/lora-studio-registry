@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "joycaption_beta1",
+  "name": "JoyCaption Beta One",
+  "hf_repo": "fancyfeast/llama-joycaption-beta-one-hf-llava",
+  "tasks": ["autotag"],
+  "engines": ["transformers"],
+  "modality": "image",
+  "group": "vlm",
+  "min_vram_gb": 8,
+  "description": "Updated JoyCaption Beta One VLM for detailed, natural-language image captioning."
+}

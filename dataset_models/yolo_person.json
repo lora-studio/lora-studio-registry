@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "yolo_person",
+  "name": "YOLO Person Detector",
+  "hf_repo": "deepghs/real_person_detection",
+  "filename": "person_detect_v0_s_yv11/model.onnx",
+  "tasks": ["autocrop"],
+  "engines": ["onnxruntime"],
+  "modality": "image",
+  "group": "yolo",
+  "min_vram_gb": 0,
+  "description": "Fast ONNX YOLOv11 full-body person detector for real photo auto-cropping."
+}

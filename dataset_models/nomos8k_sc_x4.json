@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "nomos8k_sc_x4",
+  "name": "4xNomos8kSC",
+  "hf_repo": "Phips/4xNomos8kSC",
+  "filename": "4xNomos8kSC.safetensors",
+  "tasks": ["upscale"],
+  "engines": ["spandrel"],
+  "modality": "image",
+  "group": "photo",
+  "min_vram_gb": 6,
+  "description": "Balanced 4x photo upscaler trained for realistic degradation and artifact removal."
+}
