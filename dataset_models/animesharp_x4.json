@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "animesharp_x4",
+  "name": "4x-AnimeSharp",
+  "hf_repo": "Kim2091/AnimeSharp",
+  "filename": "4x-AnimeSharp.safetensors",
+  "tasks": ["upscale"],
+  "engines": ["spandrel"],
+  "modality": "image",
+  "group": "anime",
+  "min_vram_gb": 6,
+  "description": "Sharp 4x upscaler tailored for anime, manga, and crisp line-art illustrations."
+}

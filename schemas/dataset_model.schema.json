@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lora-studio.github.io/registry/schemas/dataset_model.schema.json",
+  "title": "LoRA Studio Dataset Studio Model Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "hf_repo",
+    "tasks",
+    "engines",
+    "modality",
+    "min_vram_gb",
+    "description"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "hf_repo": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "filename": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["autotag", "video_caption", "autocrop", "upscale"]
+      }
+    },
+    "engines": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["transformers", "mlx-vlm", "timm", "onnxruntime", "spandrel"]
+      }
+    },
+    "modality": { "type": "string", "enum": ["image", "video", "both"] },
+    "group": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+    "min_vram_gb": { "type": "integer", "minimum": 0, "maximum": 512 },
+    "approx_size_gb": { "type": "number", "minimum": 0 },
+    "gated": { "type": "boolean" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 600 }
+  }
+}

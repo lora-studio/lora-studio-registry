@@ -23,6 +23,7 @@ SCHEMA_VERSION = 1
 
 _HF_REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$")
 _RESERVED_MODEL_IDS = frozenset({"custom"})
+_RESERVED_DATASET_MODEL_IDS = frozenset({"custom", "heuristic", "lanczos"})
 
 
 def _load_json(path: Path) -> tuple[Any, str]:
@@ -63,6 +64,22 @@ def _check_model_security(rel: Path, data: dict[str, Any]) -> list[str]:
         dataset_kwargs = toolkit.get("dataset_kwargs")
         if isinstance(dataset_kwargs, dict) and "folder_path" in dataset_kwargs:
             errs.append(f"{rel}: 'folder_path' is forbidden inside toolkit.dataset_kwargs")
+    return errs
+
+
+def _check_dataset_model_security(rel: Path, data: dict[str, Any]) -> list[str]:
+    errs: list[str] = []
+    model_id = data.get("id")
+    if isinstance(model_id, str) and model_id.lower() in _RESERVED_DATASET_MODEL_IDS:
+        errs.append(f"{rel}: reserved dataset model id '{model_id}' is not allowed in dataset_models/")
+
+    hf_repo = data.get("hf_repo", "")
+    if isinstance(hf_repo, str) and not _is_valid_hf_repo(hf_repo):
+        errs.append(f"{rel}: invalid hf_repo '{hf_repo}' (expected org/repo)")
+
+    filename = data.get("filename")
+    if isinstance(filename, str) and (".." in filename or ":" in filename or "\\" in filename):
+        errs.append(f"{rel}: unsafe filename '{filename}'")
     return errs
 
 
@@ -111,6 +128,8 @@ def _validate_collection(
 
         if folder_name == "models":
             errors.extend(_check_model_security(rel, data))
+        elif folder_name == "dataset_models":
+            errors.extend(_check_dataset_model_security(rel, data))
 
         entries.append(data)
 
@@ -145,8 +164,11 @@ def main() -> int:
 
     models, model_errors = _validate_collection("models", "model.schema.json")
     presets, preset_errors = _validate_collection("presets", "preset.schema.json")
+    dataset_models, dataset_model_errors = _validate_collection(
+        "dataset_models", "dataset_model.schema.json"
+    )
 
-    errors = [*model_errors, *preset_errors]
+    errors = [*model_errors, *preset_errors, *dataset_model_errors]
     known_model_ids = {m["id"] for m in models if isinstance(m.get("id"), str)}
 
     for preset in presets:
@@ -162,7 +184,10 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"Validated {len(models)} models and {len(presets)} presets.")
+    print(
+        f"Validated {len(models)} models, {len(presets)} presets, "
+        f"and {len(dataset_models)} dataset models."
+    )
     if args.check:
         return 0
 
@@ -177,6 +202,7 @@ def main() -> int:
         "source_commit": _git_commit(),
         "models": models,
         "presets": presets,
+        "dataset_models": dataset_models,
     }
     (DIST_DIR / "index.json").write_text(
         json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n",
@@ -201,6 +227,7 @@ def main() -> int:
       <li><a href="./index.json">index.json</a></li>
       <li><a href="./schemas/model.schema.json">schemas/model.schema.json</a></li>
       <li><a href="./schemas/preset.schema.json">schemas/preset.schema.json</a></li>
+      <li><a href="./schemas/dataset_model.schema.json">schemas/dataset_model.schema.json</a></li>
     </ul>
   </body>
 </html>

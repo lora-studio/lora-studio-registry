@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "nomos8k_dat_x4",
+  "name": "4xNomos8kDAT",
+  "hf_repo": "Phips/4xNomos8kDAT",
+  "filename": "4xNomos8kDAT.safetensors",
+  "tasks": ["upscale"],
+  "engines": ["spandrel"],
+  "modality": "image",
+  "group": "transformer",
+  "min_vram_gb": 8,
+  "description": "Dual Aggregation Transformer 4x upscaler for high-fidelity texture restoration."
+}

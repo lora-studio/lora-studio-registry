@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "realesrgan_x4",
+  "name": "Real-ESRGAN 4x",
+  "hf_repo": "ai-forever/Real-ESRGAN",
+  "filename": "RealESRGAN_x4.pth",
+  "tasks": ["upscale"],
+  "engines": ["spandrel"],
+  "modality": "image",
+  "group": "photo",
+  "min_vram_gb": 6,
+  "description": "General-purpose 4x Real-ESRGAN photo upscaler with clean edges and detail."
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "yolo_face",
+  "name": "YOLO Face Detector",
+  "hf_repo": "deepghs/yolo-face",
+  "filename": "yolov11s-face/model.onnx",
+  "tasks": ["autocrop"],
+  "engines": ["onnxruntime"],
+  "modality": "image",
+  "group": "yolo",
+  "min_vram_gb": 0,
+  "description": "Fast ONNX YOLOv11 face detector for portrait auto-cropping on CPU or CoreML."
+}
