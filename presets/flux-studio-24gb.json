@@ -4,7 +4,7 @@
   "name": "FLUX.1 Studio Quality (24 GB VRAM)",
   "description": "Unquantized high-capacity FLUX.1 preset for 24 GB GPUs with rank 32, batch size 2, 768/1024px buckets, and live previews.",
   "modality": "image",
-  "target_models": ["flux-dev", "flux-dev-fp8", "flux-schnell"],
+  "target_models": ["flux-dev", "flux-dev-fp8", "flux-krea-dev", "flux-schnell"],
   "target_groups": ["flux"],
   "recommended_vram_gb": 24,
   "tags": ["flux", "24gb", "studio"],
