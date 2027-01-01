@@ -4,7 +4,7 @@
   "name": "FLUX Character (16 GB VRAM)",
   "description": "Balanced quantized FLUX.1-dev preset for likeness and character LoRAs on 16 GB GPUs.",
   "modality": "image",
-  "target_models": ["flux-dev", "flux-dev-fp8"],
+  "target_models": ["flux-dev", "flux-dev-fp8", "flux-krea-dev"],
   "target_groups": ["flux"],
   "recommended_vram_gb": 16,
   "tags": ["character", "photorealism", "16gb"],

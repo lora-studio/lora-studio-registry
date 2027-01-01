@@ -4,7 +4,7 @@
   "name": "FLUX.1 Low-VRAM (12 GB VRAM)",
   "description": "Memory-safe quantized FLUX.1 preset for 12 GB GPUs with offloading, cached text embeddings, and post-training previews.",
   "modality": "image",
-  "target_models": ["flux-dev-fp8", "flux-dev", "flux-schnell"],
+  "target_models": ["flux-dev-fp8", "flux-dev", "flux-krea-dev", "flux-schnell"],
   "target_groups": ["flux"],
   "recommended_vram_gb": 12,
   "tags": ["flux", "12gb", "low-vram"],
