@@ -4,10 +4,29 @@
   "name": "4xNomos8kSC",
   "hf_repo": "Phips/4xNomos8kSC",
   "filename": "4xNomos8kSC.safetensors",
-  "tasks": ["upscale"],
-  "engines": ["spandrel"],
+  "tasks": [
+    "upscale"
+  ],
+  "engines": [
+    "spandrel"
+  ],
   "modality": "image",
   "group": "photo",
   "min_vram_gb": 6,
-  "description": "Balanced 4x photo upscaler trained for realistic degradation and artifact removal."
+  "description": "Balanced 4x photo upscaler trained for realistic degradation and artifact removal.",
+  "chips": [
+    {
+      "label": "Natural Skin",
+      "tone": "emerald"
+    },
+    {
+      "label": "Best Photo",
+      "tone": "primary"
+    }
+  ],
+  "runtime": {
+    "driver": "spandrel",
+    "tile_size": 512,
+    "overlap": 32
+  }
 }

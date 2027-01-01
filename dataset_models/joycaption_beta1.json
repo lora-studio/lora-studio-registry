@@ -3,10 +3,29 @@
   "id": "joycaption_beta1",
   "name": "JoyCaption Beta One",
   "hf_repo": "fancyfeast/llama-joycaption-beta-one-hf-llava",
-  "tasks": ["autotag"],
-  "engines": ["transformers"],
+  "tasks": [
+    "autotag"
+  ],
+  "engines": [
+    "transformers"
+  ],
   "modality": "image",
   "group": "vlm",
   "min_vram_gb": 8,
-  "description": "Updated JoyCaption Beta One VLM for detailed, natural-language image captioning."
+  "description": "Updated JoyCaption Beta One VLM for detailed, natural-language image captioning.",
+  "chips": [
+    {
+      "label": "Uncensored",
+      "tone": "amber"
+    },
+    {
+      "label": "Latest",
+      "tone": "primary"
+    }
+  ],
+  "runtime": {
+    "driver": "joycaption",
+    "supports_4bit": true,
+    "min_vram_fp16_gb": 22
+  }
 }

@@ -3,10 +3,30 @@
   "id": "florence2",
   "name": "Florence-2 Base",
   "hf_repo": "microsoft/Florence-2-base",
-  "tasks": ["autotag", "video_caption", "autocrop"],
-  "engines": ["transformers"],
+  "tasks": [
+    "autotag",
+    "video_caption",
+    "autocrop"
+  ],
+  "engines": [
+    "transformers"
+  ],
   "modality": "both",
   "group": "vlm",
   "min_vram_gb": 2,
-  "description": "Fast, lightweight vision-language model for image/video captioning and phrase-grounding auto-crop."
+  "description": "Fast, lightweight vision-language model for image/video captioning and phrase-grounding auto-crop.",
+  "chips": [
+    {
+      "label": "Ultra-Fast",
+      "tone": "emerald"
+    },
+    {
+      "label": "Low VRAM",
+      "tone": "neutral"
+    }
+  ],
+  "runtime": {
+    "driver": "florence2",
+    "supports_4bit": false
+  }
 }

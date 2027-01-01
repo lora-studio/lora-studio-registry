@@ -4,10 +4,29 @@
   "name": "4xLSDIR Compact",
   "hf_repo": "Phips/4xLSDIRCompactC3",
   "filename": "4xLSDIRCompactC3.safetensors",
-  "tasks": ["upscale"],
-  "engines": ["spandrel"],
+  "tasks": [
+    "upscale"
+  ],
+  "engines": [
+    "spandrel"
+  ],
   "modality": "image",
   "group": "photo",
   "min_vram_gb": 4,
-  "description": "Lightweight compact 4x photo upscaler with low VRAM requirements."
+  "description": "Lightweight compact 4x photo upscaler with low VRAM requirements.",
+  "chips": [
+    {
+      "label": "Fast",
+      "tone": "emerald"
+    },
+    {
+      "label": "4–6GB",
+      "tone": "sky"
+    }
+  ],
+  "runtime": {
+    "driver": "spandrel",
+    "tile_size": 512,
+    "overlap": 32
+  }
 }

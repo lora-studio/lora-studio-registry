@@ -4,10 +4,32 @@
   "name": "YOLO Anime Face Detector",
   "hf_repo": "deepghs/anime_face_detection",
   "filename": "face_detect_v1.4_s/model.onnx",
-  "tasks": ["autocrop"],
-  "engines": ["onnxruntime"],
+  "tasks": [
+    "autocrop"
+  ],
+  "engines": [
+    "onnxruntime"
+  ],
   "modality": "image",
   "group": "yolo",
   "min_vram_gb": 0,
-  "description": "Fast ONNX anime face detector for character portrait auto-cropping."
+  "description": "Fast ONNX anime face detector for character portrait auto-cropping.",
+  "chips": [
+    {
+      "label": "Anime",
+      "tone": "amber"
+    },
+    {
+      "label": "Face",
+      "tone": "sky"
+    },
+    {
+      "label": "ONNX",
+      "tone": "emerald"
+    }
+  ],
+  "runtime": {
+    "driver": "yolo",
+    "bbox_kind": "face"
+  }
 }
