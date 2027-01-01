@@ -3,10 +3,28 @@
   "id": "wd14_eva02",
   "name": "WD14 EVA02-Large Tagger v3",
   "hf_repo": "SmilingWolf/wd-eva02-large-tagger-v3",
-  "tasks": ["autotag"],
-  "engines": ["timm"],
+  "tasks": [
+    "autotag"
+  ],
+  "engines": [
+    "timm"
+  ],
   "modality": "image",
   "group": "booru",
   "min_vram_gb": 0,
-  "description": "High-accuracy Danbooru tagger (EVA02-Large) for anime and illustration datasets."
+  "description": "High-accuracy Danbooru tagger (EVA02-Large) for anime and illustration datasets.",
+  "chips": [
+    {
+      "label": "Best",
+      "tone": "primary"
+    },
+    {
+      "label": "Danbooru",
+      "tone": "sky"
+    }
+  ],
+  "runtime": {
+    "driver": "wd14",
+    "supports_4bit": false
+  }
 }

@@ -4,10 +4,29 @@
   "name": "4x-AnimeSharp",
   "hf_repo": "Kim2091/AnimeSharp",
   "filename": "4x-AnimeSharp.safetensors",
-  "tasks": ["upscale"],
-  "engines": ["spandrel"],
+  "tasks": [
+    "upscale"
+  ],
+  "engines": [
+    "spandrel"
+  ],
   "modality": "image",
   "group": "anime",
   "min_vram_gb": 6,
-  "description": "Sharp 4x upscaler tailored for anime, manga, and crisp line-art illustrations."
+  "description": "Sharp 4x upscaler tailored for anime, manga, and crisp line-art illustrations.",
+  "chips": [
+    {
+      "label": "Anime",
+      "tone": "amber"
+    },
+    {
+      "label": "Sharp Lines",
+      "tone": "primary"
+    }
+  ],
+  "runtime": {
+    "driver": "spandrel",
+    "tile_size": 512,
+    "overlap": 32
+  }
 }

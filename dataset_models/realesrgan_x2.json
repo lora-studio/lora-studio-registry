@@ -4,10 +4,29 @@
   "name": "Real-ESRGAN 2x",
   "hf_repo": "ai-forever/Real-ESRGAN",
   "filename": "RealESRGAN_x2.pth",
-  "tasks": ["upscale"],
-  "engines": ["spandrel"],
+  "tasks": [
+    "upscale"
+  ],
+  "engines": [
+    "spandrel"
+  ],
   "modality": "image",
   "group": "photo",
   "min_vram_gb": 4,
-  "description": "Fast 2x Real-ESRGAN photo upscaler for natural restoration of low-resolution images."
+  "description": "Fast 2x Real-ESRGAN photo upscaler for natural restoration of low-resolution images.",
+  "chips": [
+    {
+      "label": "2× Mild",
+      "tone": "sky"
+    },
+    {
+      "label": "Fast",
+      "tone": "emerald"
+    }
+  ],
+  "runtime": {
+    "driver": "spandrel",
+    "tile_size": 512,
+    "overlap": 32
+  }
 }

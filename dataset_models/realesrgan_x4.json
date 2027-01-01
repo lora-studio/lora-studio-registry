@@ -4,10 +4,25 @@
   "name": "Real-ESRGAN 4x",
   "hf_repo": "ai-forever/Real-ESRGAN",
   "filename": "RealESRGAN_x4.pth",
-  "tasks": ["upscale"],
-  "engines": ["spandrel"],
+  "tasks": [
+    "upscale"
+  ],
+  "engines": [
+    "spandrel"
+  ],
   "modality": "image",
   "group": "photo",
   "min_vram_gb": 6,
-  "description": "General-purpose 4x Real-ESRGAN photo upscaler with clean edges and detail."
+  "description": "General-purpose 4x Real-ESRGAN photo upscaler with clean edges and detail.",
+  "chips": [
+    {
+      "label": "4× General",
+      "tone": "sky"
+    }
+  ],
+  "runtime": {
+    "driver": "spandrel",
+    "tile_size": 512,
+    "overlap": 32
+  }
 }

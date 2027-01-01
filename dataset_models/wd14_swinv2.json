@@ -3,10 +3,28 @@
   "id": "wd14_swinv2",
   "name": "WD14 SwinV2 Tagger v3",
   "hf_repo": "SmilingWolf/wd-swinv2-tagger-v3",
-  "tasks": ["autotag"],
-  "engines": ["timm"],
+  "tasks": [
+    "autotag"
+  ],
+  "engines": [
+    "timm"
+  ],
   "modality": "image",
   "group": "booru",
   "min_vram_gb": 0,
-  "description": "Fast Danbooru tagger (SwinV2) suitable for anime datasets on GPU or CPU."
+  "description": "Fast Danbooru tagger (SwinV2) suitable for anime datasets on GPU or CPU.",
+  "chips": [
+    {
+      "label": "Fast",
+      "tone": "emerald"
+    },
+    {
+      "label": "Danbooru",
+      "tone": "sky"
+    }
+  ],
+  "runtime": {
+    "driver": "wd14",
+    "supports_4bit": false
+  }
 }

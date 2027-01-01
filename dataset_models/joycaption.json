@@ -3,10 +3,25 @@
   "id": "joycaption",
   "name": "JoyCaption Alpha Two",
   "hf_repo": "fancyfeast/llama-joycaption-alpha-two-hf-llava",
-  "tasks": ["autotag"],
-  "engines": ["transformers"],
+  "tasks": [
+    "autotag"
+  ],
+  "engines": [
+    "transformers"
+  ],
   "modality": "image",
   "group": "vlm",
   "min_vram_gb": 8,
-  "description": "Llama-based vision-language captioner tuned for descriptive LoRA training datasets."
+  "description": "Llama-based vision-language captioner tuned for descriptive LoRA training datasets.",
+  "chips": [
+    {
+      "label": "Legacy",
+      "tone": "neutral"
+    }
+  ],
+  "runtime": {
+    "driver": "joycaption",
+    "supports_4bit": true,
+    "min_vram_fp16_gb": 22
+  }
 }

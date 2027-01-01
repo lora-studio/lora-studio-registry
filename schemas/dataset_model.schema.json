@@ -44,6 +44,38 @@
     "min_vram_gb": { "type": "integer", "minimum": 0, "maximum": 512 },
     "approx_size_gb": { "type": "number", "minimum": 0 },
     "gated": { "type": "boolean" },
-    "description": { "type": "string", "minLength": 1, "maxLength": 600 }
+    "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "chips": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "tone": {
+            "type": "string",
+            "enum": ["primary", "emerald", "sky", "amber", "neutral"]
+          }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "driver": {
+          "type": "string",
+          "enum": ["qwen25vl", "florence2", "joycaption", "wd14", "yolo", "spandrel"]
+        },
+        "mlx_hf_repo": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "supports_4bit": { "type": "boolean" },
+        "min_vram_fp16_gb": { "type": "number", "minimum": 0, "maximum": 512 },
+        "tile_size": { "type": "integer", "minimum": 64, "maximum": 2048 },
+        "overlap": { "type": "integer", "minimum": 0, "maximum": 256 },
+        "bbox_kind": { "type": "string", "enum": ["face", "person"] }
+      }
+    }
   }
 }

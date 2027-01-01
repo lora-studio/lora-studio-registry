@@ -3,10 +3,32 @@
   "id": "qwen25vl",
   "name": "Qwen2.5-VL 7B Instruct",
   "hf_repo": "Qwen/Qwen2.5-VL-7B-Instruct",
-  "tasks": ["autotag", "video_caption"],
-  "engines": ["transformers", "mlx-vlm"],
+  "tasks": [
+    "autotag",
+    "video_caption"
+  ],
+  "engines": [
+    "transformers",
+    "mlx-vlm"
+  ],
   "modality": "both",
   "group": "vlm",
   "min_vram_gb": 8,
-  "description": "High-quality 7B vision-language model for rich image and multi-frame video descriptions."
+  "description": "High-quality 7B vision-language model for rich image and multi-frame video descriptions.",
+  "chips": [
+    {
+      "label": "4-bit",
+      "tone": "sky"
+    },
+    {
+      "label": "Best",
+      "tone": "primary"
+    }
+  ],
+  "runtime": {
+    "driver": "qwen25vl",
+    "mlx_hf_repo": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "supports_4bit": true,
+    "min_vram_fp16_gb": 20
+  }
 }

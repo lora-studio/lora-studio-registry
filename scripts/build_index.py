@@ -80,6 +80,14 @@ def _check_dataset_model_security(rel: Path, data: dict[str, Any]) -> list[str]:
     filename = data.get("filename")
     if isinstance(filename, str) and (".." in filename or ":" in filename or "\\" in filename):
         errs.append(f"{rel}: unsafe filename '{filename}'")
+
+    runtime = data.get("runtime")
+    if isinstance(runtime, dict):
+        mlx_repo = runtime.get("mlx_hf_repo")
+        if isinstance(mlx_repo, str) and not _is_valid_hf_repo(mlx_repo):
+            errs.append(
+                f"{rel}: invalid runtime.mlx_hf_repo '{mlx_repo}' (expected org/repo)"
+            )
     return errs
 
 

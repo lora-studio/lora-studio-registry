@@ -4,10 +4,29 @@
   "name": "4x-UltraSharp",
   "hf_repo": "Kim2091/UltraSharp",
   "filename": "4x-UltraSharp.pth",
-  "tasks": ["upscale"],
-  "engines": ["spandrel"],
+  "tasks": [
+    "upscale"
+  ],
+  "engines": [
+    "spandrel"
+  ],
   "modality": "image",
   "group": "photo",
   "min_vram_gb": 6,
-  "description": "Popular 4x photo upscaler producing crisp textures and fine micro-detail."
+  "description": "Popular 4x photo upscaler producing crisp textures and fine micro-detail.",
+  "chips": [
+    {
+      "label": "Crisp Edges",
+      "tone": "amber"
+    },
+    {
+      "label": "Textures",
+      "tone": "neutral"
+    }
+  ],
+  "runtime": {
+    "driver": "spandrel",
+    "tile_size": 512,
+    "overlap": 32
+  }
 }
